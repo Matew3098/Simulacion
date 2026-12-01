@@ -94,7 +94,7 @@ sle2s <- function(TT) {
   TA <- Tllegada()
   T1 <- T2 <- Inf
 
-  while (TA <= TT || sum(ES) > 0) {
+  while (TA <= TT || max(ES) > 0) {
     # Caso 1
     if (TA <= TT && TA == min(TA, T1, T2)) {
       t <- TA
@@ -142,4 +142,85 @@ sle2s <- function(TT) {
   }
 
   return(list(ArriboS1 = A1, ArriboS2 = A2, Salidas = D))
+}
+
+# Gráfico de clientes en espera
+gce <- function(resultados){
+  df1 <- data.frame(Tiempo=resultados$ArriboS1, Marca = 1,Servidor = 0)
+  df2 <- data.frame(Tiempo=resultados$ArriboS2, Marca = -1,Servidor = 1)
+  df3 <- data.frame(Tiempo=resultados$Salidas, Marca = 1, Servidor = 2)
+  df <- rbind(df1,df2,df3)
+  # Sujetos en espera - Servidor 1
+  dfs1 <- df |> dplyr::filter(Servidor %in% c(0,1))|>
+    dplyr::arrange(Tiempo) |> 
+    dplyr::mutate(Clientes = cumsum(Marca), EnEspera = pmax(0, Clientes-1)) |>
+    dplyr::select(Tiempo, Clientes, EnEspera)
+  # Sujetos en espera - Servidor 2
+  dfs2 <- df |> dplyr::filter(Servidor %in% c(1,2))|>
+    dplyr::arrange(Tiempo) |> 
+    dplyr::mutate(Clientes = -cumsum(Marca), EnEspera = pmax(0, Clientes-1)) |>
+    dplyr::select(Tiempo, Clientes, EnEspera)
+  return(list(dfs1,dfs2))
+}
+
+res <- sle2s(TT = 50)
+res1 <- gce(res)
+
+plot(
+  res1[[1]]$Tiempo,
+  res1[[1]]$EnEspera,
+  type = "s",
+  xlab = "Tiempo",
+  ylab = "Clientes en espera",
+  main = "Clientes en espera en S1"
+)
+
+
+################################################
+# Linea de espera con 2 servidores en paralelo
+################################################
+
+# Funcion de tiempos de llegada
+Tllegada <- function() {
+  return(rexp(1, rate = 1 / 5))
+}
+
+# Funcion de tiempos de salida
+Tservicio1 <- function() {
+  return(rexp(1, rate = 1 / 5))
+}
+
+Tservicio2 <- function() {
+  return(rexp(1, rate = 1 / 5))
+}
+
+sle2p <- function(TT){
+  t <- NNA <- C1 <- C2 <- 0
+  ES <- c(0)
+  TA <- Tllegada()
+  T1 <- T2 <- Inf
+  while(TA <= TT || sum(ES) > 0){
+    # Caso 1
+    if(TA == min(TA, T1, T2)){
+      t <- TA
+      NNA <- NNA + 1
+      TA <- t + Tllegada()
+      A[NNA] <- t
+      if(ES[1] == 0){
+        ES <- c(1, NNA, 0)
+        T1 <- t + Tservicio1()
+      } else if(ES[1] == 1 & ES[2] != 0){
+        ES[1] <- 2
+        ES[3] <- NNA
+        T2 <- t + Tservicio2()
+      } else if(ES[1] == 1 & ES[3] != 0){
+        ES[1] <- 2
+        ES[2] <- NNA
+        T1 <- t + Tservicio1()
+      } else{
+        ES[1] <- ES[1] + 1
+        ES <- c(ES,NNA)
+      }
+    }
+  }
 }
