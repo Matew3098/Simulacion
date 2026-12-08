@@ -197,9 +197,10 @@ Tservicio2 <- function() {
 sle2p <- function(TT){
   t <- NNA <- C1 <- C2 <- 0
   ES <- c(0)
+  A <- D <- S <- c()
   TA <- Tllegada()
   T1 <- T2 <- Inf
-  while(TA <= TT || sum(ES) > 0){
+  while(TA < TT || ES[1] > 0){
     # Caso 1
     if(TA == min(TA, T1, T2)){
       t <- TA
@@ -221,6 +222,48 @@ sle2p <- function(TT){
         ES[1] <- ES[1] + 1
         ES <- c(ES,NNA)
       }
+      if (TA > TT) {
+        TA <- Inf
+      }
+    }
+    # Caso 2
+    if(T1 == min(TA,T1,T2)){
+      t <- T1
+      C1 <- C1 + 1
+      D[ES[2]] <- t
+      if(ES[1] == 1){
+        ES <- c(0)
+        T1 <- Inf
+      } else if(ES[1] == 2){
+        ES[1] <- 1
+        ES[2] <- 0
+        T1 <- Inf
+      } else {
+        ES[1] <- ES[1] - 1
+        ES[2] <- ES[4]
+        ES <- ES[-4]
+        T1 <- t + Tservicio1()
+      }
+    }
+    # Caso 3
+    if(T2 == min(TA,T1,T2)){
+      t <- T2
+      C2 <- C2 + 1
+      D[ES[3]] <- t
+      if(ES[1] == 1){
+        ES <- c(0)
+        T2 <- Inf
+      } else if(ES[1] == 2){
+        ES[1] <- 1
+        ES[3] <- 0
+        T2 <- Inf
+      } else{
+        ES[1] <- ES[1] - 1
+        ES[3] <- ES[4]
+        ES <- ES[-4]
+        T1 <- t + Tservicio2()
+      }
     }
   }
+  return(list(TArribo = A, TSalida = D))
 }
