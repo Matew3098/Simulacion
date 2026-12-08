@@ -1,0 +1,248 @@
+"id_cliente","hora_llegada","tipo_tramite","tiempo_atencion_min"
+1,"08:32:14","Depósito/Retiro",3.775
+2,"08:32:51","Depósito/Retiro",5.2383
+3,"08:33:00","Depósito/Retiro",0.8
+4,"08:33:56","Pago de Servicios",3.9997
+5,"08:36:09","Depósito/Retiro",2.2475
+6,"08:39:08","Depósito/Retiro",5.1649
+7,"08:40:20","Depósito/Retiro",2.1868
+8,"08:41:27","Depósito/Retiro",1.3256
+9,"08:42:37","Depósito/Retiro",1.065
+10,"08:43:59","Pago de Servicios",3.4692
+11,"08:44:36","Depósito/Retiro",1.3227
+12,"08:48:05","Depósito/Retiro",3.0108
+13,"08:50:27","Pago de Servicios",2.1233
+14,"08:52:19","Depósito/Retiro",6.3903
+15,"08:53:08","Depósito/Retiro",2.5637
+16,"08:54:35","Depósito/Retiro",2.1987
+17,"08:56:00","Pago de Servicios",4.5003
+18,"09:02:17","Pago de Servicios",4.1011
+19,"09:04:35","Pago de Servicios",7.9911
+20,"09:09:23","Pago de Servicios",3.0062
+21,"09:10:43","Depósito/Retiro",2.3482
+22,"09:12:13","Depósito/Retiro",1.9695
+23,"09:15:24","Depósito/Retiro",6.1197
+24,"09:17:45","Pago de Servicios",7.2283
+25,"09:18:30","Depósito/Retiro",0.9713
+26,"09:20:13","Depósito/Retiro",0.6721
+27,"09:23:36","Depósito/Retiro",4.5871
+28,"09:27:38","Depósito/Retiro",2.8731
+29,"09:31:52","Depósito/Retiro",3.9485
+30,"09:36:32","Apertura/Crédito",13.8438
+31,"09:40:13","Pago de Servicios",4.0804
+32,"09:41:03","Depósito/Retiro",1.1636
+33,"09:43:33","Pago de Servicios",4.58
+34,"09:44:44","Depósito/Retiro",1.8814
+35,"09:45:58","Depósito/Retiro",4.3405
+36,"09:46:31","Depósito/Retiro",6.3888
+37,"09:49:01","Apertura/Crédito",6.8736
+38,"09:54:11","Depósito/Retiro",2.1891
+39,"09:55:20","Depósito/Retiro",1.1717
+40,"09:56:57","Apertura/Crédito",15.9594
+41,"10:00:26","Depósito/Retiro",1.8139
+42,"10:01:13","Depósito/Retiro",5.5794
+43,"10:05:27","Depósito/Retiro",3.0574
+44,"10:07:41","Apertura/Crédito",8.7699
+45,"10:10:01","Pago de Servicios",1.35
+46,"10:10:30","Pago de Servicios",4.3446
+47,"10:11:35","Depósito/Retiro",3.6185
+48,"10:13:20","Depósito/Retiro",2.5663
+49,"10:14:06","Pago de Servicios",3.5522
+50,"10:15:12","Pago de Servicios",5.6761
+51,"10:17:39","Pago de Servicios",3.5966
+52,"10:22:04","Depósito/Retiro",2.5221
+53,"10:23:53","Pago de Servicios",2.3729
+54,"10:24:31","Apertura/Crédito",3.5819
+55,"10:28:14","Depósito/Retiro",3.2362
+56,"10:28:47","Depósito/Retiro",2.06
+57,"10:29:58","Depósito/Retiro",7.5894
+58,"10:30:30","Depósito/Retiro",2.7419
+59,"10:33:37","Pago de Servicios",9.4692
+60,"10:34:12","Depósito/Retiro",2.8248
+61,"10:35:35","Pago de Servicios",3.7215
+62,"10:37:10","Depósito/Retiro",1.2234
+63,"10:42:24","Apertura/Crédito",5.6768
+64,"10:43:02","Depósito/Retiro",5.8167
+65,"10:44:45","Depósito/Retiro",2.5059
+66,"10:47:33","Apertura/Crédito",15.3783
+67,"10:49:12","Pago de Servicios",5.0209
+68,"10:50:19","Depósito/Retiro",5.2787
+69,"10:52:29","Pago de Servicios",2.6
+70,"10:53:32","Depósito/Retiro",3.1739
+71,"10:54:14","Depósito/Retiro",1.5515
+72,"10:57:13","Pago de Servicios",1.5208
+73,"10:58:46","Depósito/Retiro",4.2294
+74,"10:59:42","Apertura/Crédito",4.7578
+75,"11:01:05","Depósito/Retiro",4.1092
+76,"11:03:32","Depósito/Retiro",3.7004
+77,"11:05:04","Pago de Servicios",7.5178
+78,"11:07:17","Pago de Servicios",4.0461
+79,"11:10:09","Pago de Servicios",4.3045
+80,"11:12:12","Apertura/Crédito",13.9956
+81,"11:14:15","Depósito/Retiro",1.4276
+82,"11:16:02","Depósito/Retiro",1.4876
+83,"11:18:44","Depósito/Retiro",1.3217
+84,"11:19:13","Pago de Servicios",4.6151
+85,"11:21:45","Depósito/Retiro",3.3523
+86,"11:24:59","Depósito/Retiro",2.3194
+87,"11:28:07","Pago de Servicios",5.578
+88,"11:30:10","Pago de Servicios",4.252
+89,"11:31:47","Pago de Servicios",3.1414
+90,"11:33:12","Depósito/Retiro",2.4803
+91,"11:35:12","Depósito/Retiro",6.3056
+92,"11:38:07","Depósito/Retiro",1.3171
+93,"11:40:20","Pago de Servicios",2.965
+94,"11:42:39","Pago de Servicios",9.2043
+95,"11:45:48","Depósito/Retiro",4.0655
+96,"11:46:42","Depósito/Retiro",2.5576
+97,"11:49:37","Apertura/Crédito",10.5936
+98,"11:51:04","Pago de Servicios",7.2237
+99,"11:54:39","Depósito/Retiro",4.3811
+100,"11:55:25","Pago de Servicios",5.7353
+101,"11:57:36","Depósito/Retiro",1.0911
+102,"11:59:38","Pago de Servicios",6.8637
+103,"12:02:05","Depósito/Retiro",1.3063
+104,"12:04:20","Pago de Servicios",6.1409
+105,"12:07:24","Depósito/Retiro",1.7315
+106,"12:10:20","Depósito/Retiro",2.3128
+107,"12:12:03","Depósito/Retiro",3.0706
+108,"12:13:59","Apertura/Crédito",14.1725
+109,"12:15:43","Depósito/Retiro",1.5314
+110,"12:18:43","Depósito/Retiro",4.7187
+111,"12:20:24","Depósito/Retiro",1.1872
+112,"12:22:10","Depósito/Retiro",5.2276
+113,"12:22:21","Pago de Servicios",1.2347
+114,"12:25:42","Depósito/Retiro",4.4374
+115,"12:25:58","Pago de Servicios",2.9014
+116,"12:26:49","Pago de Servicios",4.2956
+117,"12:27:30","Pago de Servicios",2.289
+118,"12:30:27","Pago de Servicios",7.0048
+119,"12:32:18","Depósito/Retiro",4.4691
+120,"12:34:40","Depósito/Retiro",1.6741
+121,"12:38:20","Pago de Servicios",3.8194
+122,"12:40:45","Apertura/Crédito",9.4901
+123,"12:42:49","Apertura/Crédito",9.5507
+124,"12:43:44","Pago de Servicios",6.3502
+125,"12:47:07","Depósito/Retiro",4.0514
+126,"12:48:48","Depósito/Retiro",4.7913
+127,"12:51:01","Apertura/Crédito",11.1084
+128,"12:51:53","Depósito/Retiro",4.9421
+129,"12:55:52","Pago de Servicios",2.6134
+130,"12:57:00","Apertura/Crédito",8.242
+131,"12:59:08","Depósito/Retiro",2.6482
+132,"13:01:48","Pago de Servicios",6.0351
+133,"13:04:57","Depósito/Retiro",3.9697
+134,"13:05:43","Pago de Servicios",3.3543
+135,"13:07:07","Depósito/Retiro",2.8633
+136,"13:08:22","Depósito/Retiro",2.2245
+137,"13:10:56","Depósito/Retiro",2.277
+138,"13:12:09","Pago de Servicios",2.5027
+139,"13:15:12","Depósito/Retiro",0.6715
+140,"13:18:14","Depósito/Retiro",1.6176
+141,"13:23:12","Depósito/Retiro",2.2876
+142,"13:24:53","Pago de Servicios",3.2641
+143,"13:28:29","Pago de Servicios",3.5563
+144,"13:31:30","Depósito/Retiro",4.5061
+145,"13:38:54","Pago de Servicios",1.915
+146,"13:41:27","Depósito/Retiro",1.8475
+147,"13:46:40","Depósito/Retiro",1.6713
+148,"13:48:05","Pago de Servicios",9.1198
+149,"13:50:37","Depósito/Retiro",3.1151
+150,"13:52:13","Pago de Servicios",3.6011
+151,"13:54:07","Depósito/Retiro",2.6257
+152,"13:56:29","Apertura/Crédito",6.4903
+153,"13:57:38","Depósito/Retiro",1.0191
+154,"13:58:41","Depósito/Retiro",1.2709
+155,"14:00:55","Depósito/Retiro",0.6739
+156,"14:01:38","Depósito/Retiro",1.4749
+157,"14:03:07","Depósito/Retiro",0.9181
+158,"14:05:00","Pago de Servicios",3.6807
+159,"14:06:38","Depósito/Retiro",3.018
+160,"14:08:08","Depósito/Retiro",6.2768
+161,"14:09:22","Depósito/Retiro",7.548
+162,"14:11:14","Depósito/Retiro",6.0832
+163,"14:17:03","Pago de Servicios",6.0034
+164,"14:19:40","Pago de Servicios",7.1033
+165,"14:22:05","Depósito/Retiro",1.9782
+166,"14:23:03","Apertura/Crédito",12.5579
+167,"14:23:45","Apertura/Crédito",16.641
+168,"14:27:26","Depósito/Retiro",2.03
+169,"14:28:19","Depósito/Retiro",1.7605
+170,"14:30:51","Depósito/Retiro",4.1645
+171,"14:33:44","Pago de Servicios",2.0417
+172,"14:34:39","Depósito/Retiro",5.5998
+173,"14:37:01","Apertura/Crédito",14.8514
+174,"14:39:50","Pago de Servicios",3.8769
+175,"14:42:00","Depósito/Retiro",2.4709
+176,"14:42:49","Pago de Servicios",3.0287
+177,"14:46:15","Depósito/Retiro",1.8347
+178,"14:47:21","Depósito/Retiro",2.8065
+179,"14:50:52","Depósito/Retiro",2.0286
+180,"14:51:09","Depósito/Retiro",2.2437
+181,"14:53:03","Pago de Servicios",3.4721
+182,"14:53:15","Pago de Servicios",6.6585
+183,"14:54:03","Pago de Servicios",1.811
+184,"14:54:29","Apertura/Crédito",17.8142
+185,"14:55:52","Depósito/Retiro",3.3001
+186,"14:57:58","Pago de Servicios",1.9297
+187,"15:03:08","Depósito/Retiro",1.8051
+188,"15:06:20","Depósito/Retiro",2.9245
+189,"15:07:32","Depósito/Retiro",2.6656
+190,"15:07:53","Pago de Servicios",2.9378
+191,"15:09:23","Pago de Servicios",4.0899
+192,"15:11:20","Depósito/Retiro",3.246
+193,"15:13:34","Pago de Servicios",0.8687
+194,"15:14:17","Depósito/Retiro",2.0531
+195,"15:15:05","Depósito/Retiro",0.6811
+196,"15:16:44","Apertura/Crédito",8.434
+197,"15:18:47","Depósito/Retiro",1.2662
+198,"15:20:43","Depósito/Retiro",4.1752
+199,"15:22:36","Depósito/Retiro",4.1542
+200,"15:28:39","Pago de Servicios",2.3758
+201,"15:32:53","Pago de Servicios",3.0182
+202,"15:34:43","Pago de Servicios",2.768
+203,"15:35:57","Depósito/Retiro",3.9132
+204,"15:37:34","Pago de Servicios",2.046
+205,"15:38:45","Pago de Servicios",6.7101
+206,"15:41:47","Depósito/Retiro",4.7639
+207,"15:43:09","Apertura/Crédito",16.4434
+208,"15:44:52","Apertura/Crédito",14.1927
+209,"15:49:34","Apertura/Crédito",16.7555
+210,"15:50:46","Apertura/Crédito",9.96
+211,"15:51:31","Depósito/Retiro",2.9132
+212,"15:55:03","Depósito/Retiro",2.2747
+213,"15:57:38","Apertura/Crédito",17.1034
+214,"16:00:29","Apertura/Crédito",13.1805
+215,"16:02:02","Depósito/Retiro",2.4344
+216,"16:04:22","Depósito/Retiro",3.5108
+217,"16:06:34","Pago de Servicios",6.6556
+218,"16:08:44","Depósito/Retiro",1.559
+219,"16:10:46","Pago de Servicios",1.3529
+220,"16:14:03","Depósito/Retiro",2.698
+221,"16:14:59","Pago de Servicios",2.481
+222,"16:15:34","Depósito/Retiro",5.7287
+223,"16:17:55","Pago de Servicios",3.1937
+224,"16:21:01","Pago de Servicios",7.228
+225,"16:22:36","Pago de Servicios",4.0478
+226,"16:23:45","Pago de Servicios",2.4721
+227,"16:24:39","Pago de Servicios",3.6741
+228,"16:26:12","Pago de Servicios",1.6224
+229,"16:26:29","Depósito/Retiro",5.1016
+230,"16:28:49","Pago de Servicios",4.827
+231,"16:29:22","Depósito/Retiro",4.8828
+232,"16:30:01","Depósito/Retiro",1.2133
+233,"16:32:13","Pago de Servicios",1.2095
+234,"16:33:44","Depósito/Retiro",5.8321
+235,"16:39:31","Pago de Servicios",3.8008
+236,"16:39:54","Depósito/Retiro",5.5122
+237,"16:43:00","Pago de Servicios",8.285
+238,"16:43:41","Depósito/Retiro",4.4941
+239,"16:44:06","Apertura/Crédito",11.8241
+240,"16:47:09","Pago de Servicios",2.8937
+241,"16:48:34","Depósito/Retiro",5.3874
+242,"16:50:34","Apertura/Crédito",10.062
+243,"16:51:44","Pago de Servicios",1.8797
+244,"16:53:37","Pago de Servicios",4.4247
+245,"16:54:47","Depósito/Retiro",0.4406
+246,"16:57:05","Pago de Servicios",1.7041
+247,"16:57:42","Apertura/Crédito",15.0593
