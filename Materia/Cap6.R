@@ -145,22 +145,27 @@ sle2s <- function(TT) {
 }
 
 # Gráfico de clientes en espera
-gce <- function(resultados){
-  df1 <- data.frame(Tiempo=resultados$ArriboS1, Marca = 1,Servidor = 0)
-  df2 <- data.frame(Tiempo=resultados$ArriboS2, Marca = -1,Servidor = 1)
-  df3 <- data.frame(Tiempo=resultados$Salidas, Marca = 1, Servidor = 2)
-  df <- rbind(df1,df2,df3)
+gce <- function(resultados) {
+  df1 <- data.frame(Tiempo = resultados$ArriboS1, Marca = 1, Servidor = 0)
+  df2 <- data.frame(Tiempo = resultados$ArriboS2, Marca = -1, Servidor = 1)
+  df3 <- data.frame(Tiempo = resultados$Salidas, Marca = 1, Servidor = 2)
+  df <- rbind(df1, df2, df3)
   # Sujetos en espera - Servidor 1
-  dfs1 <- df |> dplyr::filter(Servidor %in% c(0,1))|>
-    dplyr::arrange(Tiempo) |> 
-    dplyr::mutate(Clientes = cumsum(Marca), EnEspera = pmax(0, Clientes-1)) |>
+  dfs1 <- df |>
+    dplyr::filter(Servidor %in% c(0, 1)) |>
+    dplyr::arrange(Tiempo) |>
+    dplyr::mutate(Clientes = cumsum(Marca), EnEspera = pmax(0, Clientes - 1)) |>
     dplyr::select(Tiempo, Clientes, EnEspera)
   # Sujetos en espera - Servidor 2
-  dfs2 <- df |> dplyr::filter(Servidor %in% c(1,2))|>
-    dplyr::arrange(Tiempo) |> 
-    dplyr::mutate(Clientes = -cumsum(Marca), EnEspera = pmax(0, Clientes-1)) |>
+  dfs2 <- df |>
+    dplyr::filter(Servidor %in% c(1, 2)) |>
+    dplyr::arrange(Tiempo) |>
+    dplyr::mutate(
+      Clientes = -cumsum(Marca),
+      EnEspera = pmax(0, Clientes - 1)
+    ) |>
     dplyr::select(Tiempo, Clientes, EnEspera)
-  return(list(dfs1,dfs2))
+  return(list(dfs1, dfs2))
 }
 
 res <- sle2s(TT = 50)
@@ -194,47 +199,47 @@ Tservicio2 <- function() {
   return(rexp(1, rate = 1 / 5))
 }
 
-sle2p <- function(TT){
+sle2p <- function(TT) {
   t <- NNA <- C1 <- C2 <- 0
   ES <- c(0)
   A <- D <- S <- c()
   TA <- Tllegada()
   T1 <- T2 <- Inf
-  while(TA < TT || ES[1] > 0){
+  while (TA < TT || ES[1] > 0) {
     # Caso 1
-    if(TA == min(TA, T1, T2)){
+    if (TA == min(TA, T1, T2)) {
       t <- TA
       NNA <- NNA + 1
       TA <- t + Tllegada()
       A[NNA] <- t
-      if(ES[1] == 0){
+      if (ES[1] == 0) {
         ES <- c(1, NNA, 0)
         T1 <- t + Tservicio1()
-      } else if(ES[1] == 1 & ES[2] != 0){
+      } else if (ES[1] == 1 & ES[2] != 0) {
         ES[1] <- 2
         ES[3] <- NNA
         T2 <- t + Tservicio2()
-      } else if(ES[1] == 1 & ES[3] != 0){
+      } else if (ES[1] == 1 & ES[3] != 0) {
         ES[1] <- 2
         ES[2] <- NNA
         T1 <- t + Tservicio1()
-      } else{
+      } else {
         ES[1] <- ES[1] + 1
-        ES <- c(ES,NNA)
+        ES <- c(ES, NNA)
       }
       if (TA > TT) {
         TA <- Inf
       }
     }
     # Caso 2
-    if(T1 == min(TA,T1,T2)){
+    if (T1 == min(TA, T1, T2)) {
       t <- T1
       C1 <- C1 + 1
       D[ES[2]] <- t
-      if(ES[1] == 1){
+      if (ES[1] == 1) {
         ES <- c(0)
         T1 <- Inf
-      } else if(ES[1] == 2){
+      } else if (ES[1] == 2) {
         ES[1] <- 1
         ES[2] <- 0
         T1 <- Inf
@@ -246,18 +251,112 @@ sle2p <- function(TT){
       }
     }
     # Caso 3
-    if(T2 == min(TA,T1,T2)){
+    if (T2 == min(TA, T1, T2)) {
       t <- T2
       C2 <- C2 + 1
       D[ES[3]] <- t
-      if(ES[1] == 1){
+      if (ES[1] == 1) {
         ES <- c(0)
         T2 <- Inf
-      } else if(ES[1] == 2){
+      } else if (ES[1] == 2) {
         ES[1] <- 1
         ES[3] <- 0
         T2 <- Inf
-      } else{
+      } else {
+        ES[1] <- ES[1] - 1
+        ES[3] <- ES[4]
+        ES <- ES[-4]
+        T1 <- t + Tservicio2()
+      }
+    }
+  }
+  return(list(TArribo = A, TSalida = D))
+}
+
+
+sle3p <- function(TT) {
+  t <- NNA <- C1 <- C2 <- C3 <- 0
+  ES <- c(0)
+  A <- D <- S <- c()
+  TA <- Tllegada()
+  T1 <- T2 <- T3 <- Inf
+  while (TA < TT || ES[1] > 0) {
+    # Caso 1
+    if (TA == min(TA, T1, T2)) {
+      t <- TA
+      NNA <- NNA + 1
+      TA <- t + Tllegada()
+      A[NNA] <- t
+      if (ES[1] == 0) {
+        ES <- c(1, NNA, 0)
+        T1 <- t + Tservicio1()
+      } else if (ES[1] == 1 & ES[2] != 0) {
+        ES[1] <- 2
+        ES[3] <- NNA
+        T2 <- t + Tservicio2()
+      } else if (ES[1] == 1 & ES[3] != 0) {
+        ES[1] <- 2
+        ES[2] <- NNA
+        T1 <- t + Tservicio1()
+      } else {
+        ES[1] <- ES[1] + 1
+        ES <- c(ES, NNA)
+      }
+      if (TA > TT) {
+        TA <- Inf
+      }
+    }
+    # Caso 2
+    if (T1 == min(TA, T1, T2)) {
+      t <- T1
+      C1 <- C1 + 1
+      D[ES[2]] <- t
+      if (ES[1] == 1) {
+        ES <- c(0)
+        T1 <- Inf
+      } else if (ES[1] == 2) {
+        ES[1] <- 1
+        ES[2] <- 0
+        T1 <- Inf
+      } else {
+        ES[1] <- ES[1] - 1
+        ES[2] <- ES[4]
+        ES <- ES[-4]
+        T1 <- t + Tservicio1()
+      }
+    }
+    # Caso 3
+    if (T2 == min(TA, T1, T2)) {
+      t <- T2
+      C2 <- C2 + 1
+      D[ES[3]] <- t
+      if (ES[1] == 1) {
+        ES <- c(0)
+        T2 <- Inf
+      } else if (ES[1] == 2) {
+        ES[1] <- 1
+        ES[3] <- 0
+        T2 <- Inf
+      } else {
+        ES[1] <- ES[1] - 1
+        ES[3] <- ES[4]
+        ES <- ES[-4]
+        T1 <- t + Tservicio2()
+      }
+    }
+    # Caso 4
+    if (T == min(TA, T1, T2)) {
+      t <- T2
+      C2 <- C2 + 1
+      D[ES[3]] <- t
+      if (ES[1] == 1) {
+        ES <- c(0)
+        T2 <- Inf
+      } else if (ES[1] == 2) {
+        ES[1] <- 1
+        ES[3] <- 0
+        T2 <- Inf
+      } else {
         ES[1] <- ES[1] - 1
         ES[3] <- ES[4]
         ES <- ES[-4]
